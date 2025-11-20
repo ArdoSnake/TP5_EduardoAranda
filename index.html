@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Formularios</title>
+    <link rel="stylesheet" href="statics/styles.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Proyecto Formularios</h1>
+        <p class="descripcion">Sistema de Inscripciones y Exámenes</p>
+
+        <button id="toggle-theme" class="theme-btn">Cambiar tema</button>
+    </header>
+
+    <main>
+        <section class="bienvenida-card card">
+            <h2>Bienvenido</h2>
+            <p id="bienvenida-text">Hola, por favor ingresa tu nombre y apellido:</p>
+
+            <div class="input-group">
+                <input type="text" id="nombre" placeholder="Nombre" />
+                <input type="text" id="apellido" placeholder="Apellido" />
+                <button id="guardar-nombre" class="btn">Guardar</button>
+            </div>
+        </section>
+
+        <section class="menu-card card">
+            <h2>Menú Principal</h2>
+            <div class="botones">
+                <a href="templates/inscripcion.html" class="btn">Inscripciones</a>
+                <a href="templates/examen.html" class="btn">Exámenes</a>
+                <a href="index.html" class="btn inicio">Inicio</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Creado por <strong>Eduardo Aranda</strong> — <span id="fecha"></span></p>
+    </footer>
+
+    <script src="js/script_bienvenida.js" defer></script>
+</body>
+</html>
