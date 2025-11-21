@@ -1,0 +1,51 @@
+
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscripción</title>
+  <link rel="stylesheet" href="../statics/styles.css">
+</head>
+<body>
+  <header class="header container">
+    <div class="brand">Inscripción a cursos</div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span id="themeLabel" class="small">Modo claro</span>
+    </button>
+  </header>
+  <main class="container">
+    <nav class="nav">
+      <a class="btn link" href="../../index.html">Inicio</a>
+      <a class="btn link" href="examen.html">Exámenes</a>
+    </nav>
+    <section class="card">
+      <h1>Inicio de sesión</h1>
+      <p class="description">Completa tus datos para inscribirte.</p>
+      <form id="formInscripcion" class="form">
+        <label class="label" for="nombre">Nombre</label>
+        <input class="input" type="text" id="nombre" name="nombre" required />
+        <label class="label" for="apellido">Apellido</label>
+        <input class="input" type="text" id="apellido" name="apellido" required />
+        <label class="label" for="email">Email</label>
+        <input class="input" type="email" id="email" name="email" required />
+        <label class="label" for="curso">Curso</label>
+        <select class="select" id="curso" name="curso" required>
+          <option value="">Seleccione un curso…</option>
+          <option value="Algoritmos I">Algoritmos I</option>
+          <option value="Programación Web">Programación Web</option>
+          <option value="Bases de Datos">Bases de Datos</option>
+          <option value="Redes">Redes</option>
+        </select>
+        <input type="hidden" id="usuarioCompleto" name="usuarioCompleto" />
+        <button class="btn" type="submit">Iniciar sesión</button>
+        <p id="inscripcionStatus" class="small" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="../js/script_bienvenida.js"></script>
+  <script src="../js/inscripcion.js"></script>
+</body>
+</html>

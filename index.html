@@ -1,46 +1,51 @@
-<!DOCTYPE html>
-<html lang="es">
+
+<!doctype html>
+<html lang="es" data-theme="light">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto Formularios</title>
-    <link rel="stylesheet" href="statics/styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto Formularios — TP5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="proyecto_formularios/statics/styles.css">
 </head>
-
 <body>
-    <header>
-        <h1>Proyecto Formularios</h1>
-        <p class="descripcion">Sistema de Inscripciones y Exámenes</p>
-
-        <button id="toggle-theme" class="theme-btn">Cambiar tema</button>
-    </header>
-
-    <main>
-        <section class="bienvenida-card card">
-            <h2>Bienvenido</h2>
-            <p id="bienvenida-text">Hola, por favor ingresa tu nombre y apellido:</p>
-
-            <div class="input-group">
-                <input type="text" id="nombre" placeholder="Nombre" />
-                <input type="text" id="apellido" placeholder="Apellido" />
-                <button id="guardar-nombre" class="btn">Guardar</button>
-            </div>
-        </section>
-
-        <section class="menu-card card">
-            <h2>Menú Principal</h2>
-            <div class="botones">
-                <a href="templates/inscripcion.html" class="btn">Inscripciones</a>
-                <a href="templates/examen.html" class="btn">Exámenes</a>
-                <a href="index.html" class="btn inicio">Inicio</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>Creado por <strong>Eduardo Aranda</strong> — <span id="fecha"></span></p>
+  <header class="header container">
+    <div class="brand">Proyecto Formularios</div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span id="themeLabel" class="small">Modo claro</span>
+    </button>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h1>TP5 — Formularios</h1>
+      <p class="description">Página principal con navegación hacia Inscripciones y Exámenes. Diseño minimalista con modo claro/oscuro y animaciones suaves.</p>
+      <div class="badge">Usuario: <strong id="nombreUsuario">(sin registrar)</strong></div>
+      <p id="mensajeBienvenida" class="description" style="margin-top:8px"></p>
+      <div class="btn-row" role="navigation" aria-label="Acciones principales">
+        <a class="btn" href="proyecto_formularios/templates/inscripcion.html">Inscripciones</a>
+        <a class="btn" href="proyecto_formularios/templates/examen.html">Exámenes</a>
+        <a class="btn secondary" href="index.html">Inicio</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <hr class="sep" />
+      <p class="small">Hecho con HTML, CSS y JS. Integración con EmailJS preparada para configurar claves en los archivos JS.</p>
     </footer>
-
-    <script src="js/script_bienvenida.js" defer></script>
+  </main>
+  <div class="overlay" id="welcomeOverlay" aria-modal="true" role="dialog">
+    <div class="card modal">
+      <h2>¡Bienvenido/a!</h2>
+      <p class="description">Por favor, ingresa tu nombre y apellido para personalizar la experiencia.</p>
+      <form id="welcomeForm" class="form">
+        <label class="label" for="nombre">Nombre</label>
+        <input class="input" type="text" id="nombre" name="nombre" required />
+        <label class="label" for="apellido">Apellido</label>
+        <input class="input" type="text" id="apellido" name="apellido" required />
+        <button class="btn" type="submit">Continuar</button>
+      </form>
+    </div>
+  </div>
+  <script src="proyecto_formularios/js/script_bienvenida.js"></script>
 </body>
 </html>
